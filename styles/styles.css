@@ -1,0 +1,550 @@
+/* 
+Project:  Project5-About Me
+Name: Cody Adcock
+Submitted: 10/08/25
+
+Changes: 
+- Added visitor form styling with flexbox layout
+- Implemented responsive design for desktop, tablet, and mobile
+- Added form validation styling with green/red borders
+- Added thank you message styling
+- Maintained existing color scheme and visual theme
+- Added navigation button for Log Visit feature
+*/
+
+body {
+  padding: 2rem;
+  margin: 15px;
+  font-family:'Segoe UI', sans-serif;
+  background-image: url('../unicorn.jpg');
+  background-repeat: repeat;
+  background-size: 200px auto;
+  color: #111;
+  position: relative;
+}
+
+/* Overlay for legibility. Using body::before to put it between the background and the text. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(255, 255, 255, 0.7);
+  z-index: -1;
+}
+
+.site-wrapper {
+  position: relative;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: 90vh;
+  background-color: rgba(255, 255, 255, 0.95); /* semi-transparent white */
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-top: 0.75em;  
+  margin-bottom: 0.25em; 
+}
+
+h2, h3, h4, h5, h6 {
+  margin-top: 0.75em;  
+  margin-bottom: 0.25em; 
+}
+
+p {
+  line-height: 1.6;
+  text-indent: 1.5em; /* Indent for the first line of paragraphs. Using em as it is scales with the font. */
+  margin-bottom: 1em;
+}
+
+a {
+  text-decoration: none;       /* Removes underline by default */
+  color: #a32c64;              /* Optional: set your link color */
+  transition: text-decoration 0.2s ease;
+}
+
+a:hover {
+  text-decoration: underline;  /* Adds underline on hover */
+}
+
+/*used to make the image float to the right*/
+.my-picture {
+  float: right;
+  margin: 0 0 1rem 1rem; /* top, right, bottom, left */
+  border-radius: 8px;     /* optional: soft corners */
+  padding: 5px;
+  background-color: pink;
+  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3); 
+  background-image: linear-gradient(to right, red, rgb(219, 143, 156), white);
+}
+
+.poem-title {
+  text-indent: 0;
+}
+.poem-body{
+  text-indent: 0;
+  text-align: center;
+}
+
+.schedule-table {
+  width: 800px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: 2px solid #333;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3);
+  margin-bottom: 2rem;
+}
+
+.schedule-table td, th {
+  border: 1px solid #ffffff;
+  box-sizing: border-box;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.schedule-table th{
+  width: 120px;
+  padding: 0.75rem;
+  background-color: #a32c64;
+  color: white;
+  font-weight: bold;
+  border-bottom: 2px solid #7a2049;
+}
+
+.schedule-table td:first-child{
+
+  font-weight: bold;
+  padding: 0.5rem;
+}
+
+.schedule-table td {
+  padding: 0.5rem;
+
+}
+
+/* Light gray for even rows */
+.schedule-table tr:nth-child(even) {
+  background-color: #e0e0e0;
+}
+
+/* Dark gray for odd rows */
+.schedule-table tr:nth-child(odd) {
+  background-color: #c0c0c0;
+}
+
+
+
+.work, .lunch, .walk, .commute, .cs2370, .workout {
+  border: 1px solid;
+  border-style: solid;
+  border-radius: 4px;
+  color: #111111;
+}
+
+
+/* Color-coded schedule blocks */
+.work {
+  background-color: #f5a339; /* Light Orange */
+}
+
+.lunch {
+  background-color: #6d9bff; /* Light Blue*/
+}
+
+.walk {
+  background-color: #f35252; /* Light Red */
+}
+
+.commute {
+  background-color: #ee5fee; /* Light Purple */
+}
+
+.cs2370 {
+  background-color: #02ff0f; /* Light Green */
+}
+
+.workout {
+  background-color: #fff01d; /* Light Yellow */
+}
+
+.name-header {
+  font-family: 'Audiowide', cursive;
+  font-size: 30px;
+  text-decoration: underline;
+  padding: 1rem;
+  color: white;
+  background-image: linear-gradient(to right, red, rgb(219, 143, 156), white);
+  background-size: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 0;
+}
+
+/* Modal backdrop */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Modal image */
+.modal-content {
+  display: block;
+  margin: 5% auto;
+  max-width: 80%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Close box */
+.close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 1001;
+}
+
+/* PROJECT 5 UPDATES: Navigation Menu and Visitor Form Styling */
+
+/* Navigation menu */
+.main-nav {
+  margin-bottom: 1.5rem;
+  text-align: right;
+  clear: both;
+  width: 100%;
+}
+
+.nav-btn {
+  padding: 0.75rem 1.5rem;
+  background-image: linear-gradient(to right, #a32c64, #d85fa8);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(163, 44, 100, 0.3);
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(163, 44, 100, 0.5);
+}
+
+/* Visitor Form Section */
+.visitor-form-section {
+  display: none;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.form-container {
+  position: relative;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h2 {
+  margin-top: 0;
+  color: #a32c64;
+  border-bottom: 3px solid #a32c64;
+  padding-bottom: 0.5rem;
+}
+
+.close-form-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-form-btn:hover {
+  color: #333;
+}
+
+/* Form styling */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+fieldset {
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 1.25rem;
+  background-color: #fafafa;
+}
+
+legend {
+  font-weight: bold;
+  color: #a32c64;
+  font-size: 1.1rem;
+  padding: 0 0.5rem;
+}
+
+/* Form groups and rows */
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #a32c64;
+  box-shadow: 0 0 8px rgba(163, 44, 100, 0.2);
+}
+
+input:valid {
+  border-color: #4caf50;
+}
+
+input.was-validated:invalid {
+  border-color: #f44336;
+  color: #f44336;
+}
+
+/* Error messages */
+.errorMsg {
+  display: none;
+  color: #f44336;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+input.was-validated:invalid ~ .errorMsg,
+textarea.was-validated:invalid ~ .errorMsg {
+  display: block;
+}
+
+.checkbox-error {
+  margin-top: 0.5rem;
+}
+
+input[type="checkbox"].was-validated {
+  accent-color: #f44336;
+}
+
+input[type="checkbox"].was-validated:checked {
+  accent-color: #4caf50;
+}
+
+/* Checkbox group styling */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-item input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  cursor: pointer;
+  accent-color: #a32c64;
+}
+
+.checkbox-item label {
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Submit button */
+.submit-btn {
+  padding: 1rem 2rem;
+  background-image: linear-gradient(to right, #a32c64, #d85fa8);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(163, 44, 100, 0.3);
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(163, 44, 100, 0.5);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Thank You Message */
+.thank-you-message {
+  display: none;
+  padding: 2rem;
+  background: linear-gradient(to right, red, rgb(219, 143, 156), white);
+  border-radius: 12px;
+  border-left: 5px solid #a32c64;
+  text-align: center;
+  margin-bottom: 2rem;
+  box-shadow: 0 6px 16px rgba(163, 44, 100, 0.2);
+}
+
+.thank-you-message h2 {
+  color: white;
+  margin-top: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.thank-you-message p {
+  color: white;
+  text-indent: 0;
+  margin: 0;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive design for tablets */
+@media (max-width: 768px) {
+  .site-wrapper {
+    max-height: none;
+    margin: 0 auto;
+    width: 95%;
+  }
+
+  .my-picture {
+    float: none;
+    display: block;
+    margin: 1rem auto;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .schedule-table {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .form-container {
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-group {
+    min-width: 100%;
+  }
+
+  .checkbox-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* Mobile responsive design */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+    margin: 5px;
+  }
+
+  .site-wrapper {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .name-header {
+    font-size: 1.5rem;
+    padding: 0.75rem;
+  }
+
+  .nav-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+  }
+
+  .form-container {
+    padding: 1rem;
+  }
+
+  fieldset {
+    padding: 1rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .close-form-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+}

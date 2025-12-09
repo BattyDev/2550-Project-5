@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<!-- HEADER/DISCLAIMER
+ 
+Project:  Project5-About Me
+Name: Cody Adcock
+Submitted: 10/08/25
+ 
+I declare that the following source code was written by me, or provided
+by the instructor for this project. I understand that copying source
+code from any other source, providing source code to another student, 
+or leaving my code on a public web site constitutes cheating.
+I acknowledge that  If I am found in violation of this policy this may result
+in a zero grade, a permanent record on file and possibly immediate failure of the class.
+   
+ Changes:
+    - Created visitor registration form with validation
+-->
+
+<html>
+    
+
+    <head>
+        <link rel="stylesheet" href="styles/styles.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+        
+        <title>About Cody Adcock</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    </head>
+    <!--Please Note: The Instructions weren't super clear on when to stop entering items into the header vs the body. I am going to assume that we want the rest of the content in the body of the web page.-->
+
+    <body>
+        <div class="site-wrapper">
+
+            <h1 class="name-header">Cody Adcock</h1>
+
+            <nav class="main-nav">
+                <button class="nav-btn" onclick="toggleVisitorForm()">Log Visit</button>
+            </nav>
+
+            <!-- Visitor Form Section -->
+            <section id="visitorFormSection" class="visitor-form-section">
+                <div class="form-container">
+                    <h2>Visitor Registration</h2>
+                    <button class="close-form-btn" onclick="closeVisitorForm()">×</button>
+                    
+                    <form id="visitorForm" novalidate>
+                        <fieldset>
+                            <legend>Personal Information</legend>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" placeholder="First name">
+                                    <div class="errorMsg"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" placeholder="Last name">
+                                    <div class="errorMsg"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Address *</label>
+                                <input type="text" id="address" name="address" placeholder="Street address">
+                                <div class="errorMsg"></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" placeholder="City">
+                                    <div class="errorMsg"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <input type="text" id="state" name="state" placeholder="State (e.g., UT)" maxlength="2">
+                                    <div class="errorMsg"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="zip">Zip Code *</label>
+                                    <input type="text" id="zip" name="zip" placeholder="12345">
+                                    <div class="errorMsg"></div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Contact Information</legend>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="text" id="phone" name="phone" placeholder="(123) 456-7890">
+                                <div class="errorMsg"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="text" id="email" name="email" placeholder="example@email.com">
+                                <div class="errorMsg"></div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>How Did You Find My Page?</legend>
+                            
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="internet" name="howFound" value="Internet">
+                                    <label for="internet">Internet Search</label>
+                                </div>
+                                
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="friend" name="howFound" value="Friend">
+                                    <label for="friend">Friend Referral</label>
+                                </div>
+                                
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="google" name="howFound" value="Google">
+                                    <label for="google">Google</label>
+                                </div>
+                                
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="social" name="howFound" value="Social Media">
+                                    <label for="social">Social Media</label>
+                                </div>
+                            </div>
+                            <div class="errorMsg checkbox-error"></div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Comments</legend>
+                            
+                            <div class="form-group">
+                                <label for="comments">Additional Comments (Optional)</label>
+                                <textarea id="comments" name="comments" placeholder="Leave a message..." rows="4"></textarea>
+                            </div>
+                        </fieldset>
+
+                        <button type="submit" id="submitBtn" class="submit-btn">Submit</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Thank You Message -->
+            <div id="thankYou" class="thank-you-message" style="display: none;">
+                <h2>Thank You!</h2>
+                <p>Thank you for visiting my site. Your registration has been received!</p>
+            </div>
+
+
+            <img src="Cody-Adcock.jpg" alt="Picture of Cody Adcock" class=my-picture width="500" height="500">
+
+            <div id="modal" class="modal">
+                <span class="close">&times;</span>
+                <img class="modal-content" id="modal-img" src="Cody-Adcock.jpg" alt="Large Portrait" width="550" height="550" />
+            </div>
+            <script src="modal.js"></script>
+            <script src="js/validation.js"></script>
+            <script src="js/page.js"></script>
+            <script src="js/main.js"></script>
+
+            <h2>Personal Info:</h2>
+
+            <ul>
+                <li><strong>Major:</strong> Computer Science</li>
+                <li><strong>Highshool:</strong> San Clemente High School, San Clemente, California, 2012</li>
+                <li><strong>Current year at UVU:</strong> Sophomore</li>
+                <li><strong>Favorite ice cream:</strong> Southern Blackberry Cobbler from Blue Moo in West Jordan.</li>
+            </ul>
+
+
+            <h2>My five favorite books</h2>
+            <ol>
+                <li><i>Oathbringer</i>, <a href="https://www.brandonsanderson.com/">Brandon Sanderson</a></li>
+                <li><i>A Memory of Light</i>, <a href="https://us.macmillan.com/author/robertjordan">Robert Jordan</a></li>
+                <li><i>Waybound</i>, <a href="https://www.willwight.com/">Will Wight</a></li>
+                <li><i>Fallout</i>, <a href="https://www.craigalanson.com/">Craig Alanson</a></li>
+                <li><i>Iron Prince</i>, <a href="https://www.wraithmarked.com/index.cfm?Page=Bryce-OConnor">Bryce O'Connor</a></li>
+            </ol>
+
+
+            <!--Please note: I used two breaks and italics to match the format of the example provided in the assignment.-->
+            <div>
+                <h2>Horn of Rebellion</h2>
+                <p class="poem-title">An ode to my favorite mobile suit, Gundam Unicorn:<br></p>
+                <p class="poem-body"><i>White horn breaks the void,<br>Hope and rage in perfect sync<br>Destiny rewired.</i></p>
+            </div>
+
+
+            <h2>My personal interests</h2>
+            <p>I really love my dogs. My wife and I have two: a Jack Russell–Chihuahua mix named Opal and a Terrier mix named Bandit. We've had both for about five years now, and we love training them and taking them out for exercise. Opal is pretty great at agility courses! Unfortunately, the location closest to us with equipment went out of business recently. We're looking for other ways to keep her busy!</p>
+            <p>I'm also very into Gundam, as my "About Me" page probably makes clear. It all started with a model kit I picked up from Target one weekend as a fun project, and it quickly spiraled into TV shows, movies, more model kits, and now the trading card game. What started out as a casual hobby has grown into a large portion of my personality and bookshelf.</p>
+            <p>Finally I like to play video games with friends and family members. My wife, brothers, cousins, dad, uncle, and a couple of in-laws all play Fortnite and it's turned into one big family chat with occasional battles. It's been a great way to keep in touch with people I may not get to see too frequently. Please do not ask me how much I've spent on Vbucks.</p>
+
+            <h2>Class Schedule</h2>
+            <table class=schedule-table>
+                <!--Days of the week with one left blank to leave room for times in the right column.-->
+                <tr>
+                    <th></th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                </tr>
+                <!--Time slots from 8:00 AM to 5:00 PM in 30 minute increments-->
+                <tr>
+                    <td>7:00 AM</td>
+                    <td></td>
+                    <td rowspan="10" class="work">Work at AdvancedMD</td>
+                    <td></td>
+                    <td rowspan="10" class="work">Work at AdvancedMD</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>7:30 AM</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>8:00 AM</td>
+                    <td rowspan="8" class="work">Work at AdvancedMD</td>
+                    <td rowspan="8" class="work">Work at AdvancedMD</td>
+                    <td rowspan="8" class="work">Work at AdvancedMD</td>
+                </tr>
+                <tr>
+                    <td>8:30 AM</td>
+                </tr>
+                <tr>
+                    <td>9:00 AM</td>
+                </tr>
+                <tr>
+                    <td>9:30 AM</td>
+                </tr>
+                <tr>
+                    <td>10:00 AM</td>
+                </tr>
+                <tr>
+                    <td>10:30 AM</td>
+                </tr>
+                <tr>
+                    <td>11:00 AM</td>
+                </tr>
+                <tr>
+                    <td>11:30 AM</td>
+                </tr>
+                <tr>
+                    <td>12:00 PM</td>
+                    <td rowspan="2" class="lunch">Lunch Break</td>
+                    <td rowspan="2" class="lunch">Lunch Break</td>
+                    <td rowspan="2" class="lunch">Lunch Break</td>
+                    <td rowspan="2" class="lunch">Lunch Break</td>
+                    <td rowspan="2" class="lunch">Lunch Break</td>
+                </tr>
+                <tr>
+                    <td>12:30 PM</td>
+                </tr>
+                <tr>
+                    <td>1:00 PM</td>
+                    <td rowspan="8" class="work">Work at AdvancedMD</td>
+                    <td rowspan="6" class="work">Work at AdvancedMD</td>
+                    <td rowspan="8" class="work">Work at AdvancedMD</td>
+                    <td rowspan="6" class="work">Work at AdvancedMD</td>
+                    <td rowspan="8" class="work">Work at AdvancedMD</td>
+                </tr>
+                <tr>
+                    <td>1:30 PM</td>
+                </tr>
+                <tr>
+                    <td>2:00 PM</td>
+                </tr>
+                <tr>
+                    <td>2:30 PM</td>
+                </tr>
+                <tr>
+                    <td>3:00 PM</td>
+                </tr>
+                <tr>
+                    <td>3:30 PM</td>
+                </tr> 
+                <tr>
+                    <td>4:00 PM</td>
+                    <td class="walk">Walk Dogs</td>
+                    <td class="walk">Walk Dogs</td>
+                </tr>
+                <tr>
+                    <td>4:30 PM</td>
+                    <td rowspan="2" class="commute">Commute To UVU</td>
+                    <td rowspan="2" class="commute">Commute To UVU</td>
+                </tr>
+                <tr>
+                    <td>5:00 PM</td>
+                    <td class="walk">Walk Dogs</td>
+                    <td class="walk">Walk Dogs</td>
+                    <td class="walk">Walk Dogs</td>
+                </tr>
+                <tr>
+                    <td>5:30 PM</td>
+                    <td rowspan="2" class="workout">Work Out at the Gym</td>
+                    <td rowspan="2" class="cs2370">CS 2370 - C++ Programming</td>
+                    <td rowspan="2" class="workout">Work Out at the Gym</td>
+                    <td rowspan="2" class="cs2370">CS 2370 - C++ Programming</td>
+                    <td rowspan="2" class="workout">Work Out at the Gym</td>
+
+                </tr>
+                <tr>
+                    <td>6:00 PM</td>
+                </tr>
+                    <tr>
+                    <td>6:30 PM</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>7:00 PM</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>7:30 PM</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>8:00 PM</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>8:30 PM</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>9:00 PM</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </body>
+
+</html>
