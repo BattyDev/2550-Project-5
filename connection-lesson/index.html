@@ -70,9 +70,26 @@
           </p>
           <p class="map-link" id="map-wrap" hidden>
             <a id="map-link" href="#" target="_blank" rel="noopener noreferrer"
-              >Open this estimate on a map</a
+              >Open this estimate in Google Maps</a
             >
           </p>
+        </article>
+
+        <article class="card card-map" id="map-card" hidden>
+          <p class="label">Predicted area</p>
+          <p class="hint map-caption">
+            Google Maps, centered on the lookup’s estimate and zoomed out to
+            the surrounding area. The marker is the database’s guess, not a
+            street address.
+          </p>
+          <div class="map-frame">
+            <iframe
+              id="map-embed"
+              title="Google Map of the estimated area"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
         </article>
 
         <article class="card">
@@ -117,7 +134,8 @@
         <p>
           This page shows the result only in your browser and does not save
           it. To fill in the location, your browser asks a public lookup
-          service, which can see that request. The page tries
+          service, which can see that request. The map is loaded from Google
+          Maps, which can also see that request. The page tries
           <a
             href="https://freeipapi.com/"
             target="_blank"

@@ -26,23 +26,51 @@ function countryName(value) {
   }
 }
 
-function mapUrl(lat, lon) {
+function validCoords(lat, lon) {
   const latitude = Number(lat);
   const longitude = Number(lon);
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
   if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
     return null;
   }
+  return { latitude: latitude, longitude: longitude };
+}
+
+function mapUrl(lat, lon) {
+  const coords = validCoords(lat, lon);
+  if (!coords) return null;
   return (
-    "https://www.openstreetmap.org/?mlat=" +
-    latitude +
-    "&mlon=" +
-    longitude +
-    "#map=11/" +
-    latitude +
-    "/" +
-    longitude
+    "https://www.google.com/maps?q=" +
+    coords.latitude +
+    "," +
+    coords.longitude +
+    "&z=11"
   );
+}
+
+function mapEmbedUrl(lat, lon) {
+  const coords = validCoords(lat, lon);
+  if (!coords) return null;
+  return (
+    "https://maps.google.com/maps?q=" +
+    coords.latitude +
+    "," +
+    coords.longitude +
+    "&z=11&output=embed"
+  );
+}
+
+function showMap(lat, lon) {
+  const mapCard = document.getElementById("map-card");
+  const mapEmbed = document.getElementById("map-embed");
+  const embed = mapEmbedUrl(lat, lon);
+  if (!embed) {
+    mapEmbed.removeAttribute("src");
+    mapCard.hidden = true;
+    return;
+  }
+  mapEmbed.src = embed;
+  mapCard.hidden = false;
 }
 
 function render(data) {
@@ -78,6 +106,7 @@ function render(data) {
     mapLink.removeAttribute("href");
     mapWrap.hidden = true;
   }
+  showMap(data.latitude, data.longitude);
 
   resultsEl.hidden = false;
   retryEl.hidden = true;
@@ -176,6 +205,8 @@ async function lookupIpWho() {
 async function loadConnection() {
   resultsEl.hidden = true;
   retryEl.hidden = true;
+  document.getElementById("map-card").hidden = true;
+  document.getElementById("map-embed").removeAttribute("src");
   showStatus("Looking up the connection that opened this page…");
 
   const lookups = [lookupFreeIpApi, lookupIpInfo, lookupGeoJs, lookupIpWho];

@@ -87,6 +87,7 @@ body {
 .results[hidden],
 .retry[hidden],
 .map-link[hidden],
+.card-map[hidden],
 .status[hidden] {
   display: none;
 }
@@ -155,6 +156,27 @@ dd {
   margin: 0.8rem 0 0;
 }
 
+.map-caption {
+  margin-top: 0;
+}
+
+.map-frame {
+  position: relative;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  min-height: 320px;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+
 a {
   color: var(--accent);
 }
@@ -207,5 +229,11 @@ a:focus-visible {
 
   .facts {
     grid-template-columns: 1fr;
+  }
+
+  .map-frame,
+  .map-frame iframe {
+    min-height: 260px;
+    height: 280px;
   }
 }
