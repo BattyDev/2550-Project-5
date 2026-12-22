@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What Sites See</title>
+    <meta
+      name="description"
+      content="A classroom page that shows the IP address and estimated location a website can see when you open a link."
+    />
+    <meta property="og:title" content="What Sites See" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e1624'/><circle cx='16' cy='16' r='7' fill='%237dd3c7'/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">IT lesson</p>
+        <h1>What Sites See</h1>
+        <p class="lede">
+          You opened this link. No form, no login, and no permission prompt.
+          The details below are what a website can learn from that visit.
+        </p>
+      </header>
+
+      <section class="status" id="status" aria-live="polite">
+        Looking up the connection that opened this page…
+      </section>
+
+      <section class="results" id="results" hidden>
+        <article class="card card-ip">
+          <p class="label">Public IP address</p>
+          <p class="ip" id="ip">—</p>
+          <p class="hint" id="ip-type"></p>
+        </article>
+
+        <article class="card">
+          <p class="label">Estimated location</p>
+          <p class="place" id="place">—</p>
+          <dl class="facts">
+            <div>
+              <dt>City</dt>
+              <dd id="city">—</dd>
+            </div>
+            <div>
+              <dt>Region</dt>
+              <dd id="region">—</dd>
+            </div>
+            <div>
+              <dt>Postal code</dt>
+              <dd id="postal">—</dd>
+            </div>
+            <div>
+              <dt>Country</dt>
+              <dd id="country">—</dd>
+            </div>
+            <div>
+              <dt>Coordinates</dt>
+              <dd id="coords">—</dd>
+            </div>
+          </dl>
+          <p class="hint">
+            This is an estimate from an IP database. It is often a city or
+            postal area, and it can be wrong. It is not a street address.
+          </p>
+          <p class="map-link" id="map-wrap" hidden>
+            <a id="map-link" href="#" target="_blank" rel="noopener noreferrer"
+              >Open this estimate in Google Maps</a
+            >
+          </p>
+        </article>
+
+        <article class="card card-map" id="map-card" hidden>
+          <p class="label">Predicted area</p>
+          <p class="hint map-caption">
+            Google Maps, centered on the lookup’s estimate and zoomed out to
+            the surrounding area. The marker is the database’s guess, not a
+            street address.
+          </p>
+          <div class="map-frame">
+            <iframe
+              id="map-embed"
+              title="Google Map of the estimated area"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="label">Network</p>
+          <dl class="facts">
+            <div>
+              <dt>Internet provider</dt>
+              <dd id="isp">—</dd>
+            </div>
+            <div>
+              <dt>Organization</dt>
+              <dd id="org">—</dd>
+            </div>
+            <div>
+              <dt>Proxy check</dt>
+              <dd id="conn-type">—</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="lesson">
+        <h2>What this shows</h2>
+        <ol>
+          <li>
+            Every site you visit receives your public IP address as part of
+            loading the page.
+          </li>
+          <li>
+            From that IP, a lookup can often guess a city, region, postal
+            code, and internet provider.
+          </li>
+          <li>
+            A VPN, a phone network, or a workplace network can change the
+            result. The location may be the network’s city, not yours.
+          </li>
+          <li>
+            An IP lookup does not reveal your name, your street address, or
+            what you typed on other sites.
+          </li>
+        </ol>
+        <p>
+          This page shows the result only in your browser and does not save
+          it. To fill in the location, your browser asks a public lookup
+          service, which can see that request. The map is loaded from Google
+          Maps, which can also see that request. The page tries
+          <a
+            href="https://freeipapi.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >FreeIPAPI</a
+          >, then
+          <a href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer"
+            >IPinfo</a
+          >, then
+          <a
+            href="https://www.geojs.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GeoJS</a
+          >.
+        </p>
+        <button type="button" class="retry" id="retry" hidden>Try again</button>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

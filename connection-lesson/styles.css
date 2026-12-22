@@ -1,0 +1,239 @@
+:root {
+  --bg: #0e1624;
+  --panel: #172338;
+  --ink: #f4f7fb;
+  --muted: #b7c3d4;
+  --line: #2c3d57;
+  --accent: #7dd3c7;
+  --warn: #f0c36a;
+  --danger: #f0a0a0;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(125, 211, 199, 0.16), transparent 32%),
+    var(--bg);
+}
+
+.page {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.hero h1 {
+  margin: 0.2rem 0 0.75rem;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede,
+.hint,
+.lesson p,
+.lesson li {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.status,
+.card,
+.lesson {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.status {
+  margin-top: 1.75rem;
+  padding: 1rem 1.2rem;
+}
+
+.status.error {
+  color: var(--danger);
+  border-color: #6d3b3b;
+}
+
+.results {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.results[hidden],
+.retry[hidden],
+.map-link[hidden],
+.card-map[hidden],
+.status[hidden] {
+  display: none;
+}
+
+.card {
+  padding: 1.25rem 1.3rem 1.35rem;
+}
+
+.card-ip {
+  background: linear-gradient(180deg, #1c3148, #172338);
+}
+
+.label {
+  margin: 0 0 0.45rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ip,
+.place {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.ip {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  word-break: break-all;
+}
+
+.place {
+  font-size: 1.55rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.facts div {
+  min-width: 0;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+dd {
+  margin: 0.15rem 0 0;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+}
+
+.map-link {
+  margin: 0.8rem 0 0;
+}
+
+.map-caption {
+  margin-top: 0;
+}
+
+.map-frame {
+  position: relative;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  min-height: 320px;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+.lesson {
+  margin-top: 1rem;
+  padding: 1.3rem 1.35rem 1.45rem;
+}
+
+.lesson h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.lesson ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.lesson li + li {
+  margin-top: 0.45rem;
+}
+
+.lesson p {
+  margin: 1rem 0 0;
+}
+
+.retry {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0e1624;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.retry:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--warn);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .map-frame,
+  .map-frame iframe {
+    min-height: 260px;
+    height: 280px;
+  }
+}
